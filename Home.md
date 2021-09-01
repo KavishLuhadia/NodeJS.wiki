@@ -11,7 +11,7 @@ What is Node.js ?
 
 It is a JavaScript run time built on Chrome V8 JavaScript engine.
 Lets understand this :- 
-Origin of JavaScript -- JavaScript created to achieve dynamic functionality in the browser. HTML/CSS are essentially static. We load  page we re going to get the same view.
+Origin of JavaScript -- JavaScript created to achieve dynamic functionality in the browser. HTML/CSS are essentially static. We load  page we are going to get the same view.
 
 So creators of JS need to do ?
 
@@ -36,3 +36,23 @@ Read, Evaluate, Print, Loop
 
 Start Node REPL --> Command Prompt write node. We can execute any JS expression (multiline command also using curly brace). To get out of the prompt press Ctrl +C twice or write .ext.
 REPL remember everything we do in session. Once we get out the prompt values of variable is flushed. 
+
+
+Running a single Node.js file
+1. Create a .js file lets say first.js 
+2. Run command 
+     node first.js
+
+Node Modules :-
+Every JS file is a module in itself. 
+
+Running multiple files together 
+
+This is done by using a specific function called require. We need to give relative path of file in require function. JS interpreter executed the one that is required when the require function is called and then it is going to execute the next. 
+
+In node module, every module is encapsulated by default. Any variables, functions don't get carried over. So, if we want to call the function  of file from another file, we wont be able to do it. (even-though file is already part of require)
+How to make this work then ? ==> By using "exports". 
+
+Anything we want to take outside of module and access in another module we need to export it.
+Syntax --> module.exports = <whateven we want to export>, if we want add function to be exported out and then in the module where we need it we need  create a variable that holds the return of require.
+
